@@ -1,0 +1,130 @@
+/*
+  VOICE   هادئ، فاخر، روحاني — مسافات واسعة وتفاصيل دقيقة.
+  IDEA    مسبحة وخاتم تسبيح من ذهب على قماش سجادة خضراء بنقش هندسي.
+  PICTURE خاتم ذهبي كبير في قلب شاشة العداد، وهلال وفانوس في رأس الصفحة الرئيسية.
+  COLOUR  أخضر زمردي داكن مهيمن، ذهبي هادئ للإبراز، بيج/كريمي للنص والوضع النهاري.
+  TYPE    Amiri للأذكار والعناوين، Noto Naskh Arabic للواجهة.
+*/
+@import '@fontsource/amiri/400.css';
+@import '@fontsource/amiri/700.css';
+@import '@fontsource/noto-naskh-arabic/400.css';
+@import '@fontsource/noto-naskh-arabic/600.css';
+@import '@fontsource/noto-naskh-arabic/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 241 226;
+  --surface: 252 248 237;
+  --card: 255 253 246;
+  --ink: 17 55 42;
+  --muted: 104 112 96;
+  --gold: 166 124 44;
+  --line: 214 196 150;
+  --emerald: 22 78 61;
+  --fs: 1;
+  --pattern-op: .55;
+  color-scheme: light;
+}
+.dark {
+  --bg: 9 32 25;
+  --surface: 14 44 35;
+  --card: 18 54 43;
+  --ink: 244 236 214;
+  --muted: 178 172 148;
+  --gold: 214 178 98;
+  --line: 120 104 62;
+  --emerald: 30 96 75;
+  --pattern-op: .9;
+  color-scheme: dark;
+}
+
+html, body, #root { min-height: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: 'Noto Naskh Arabic', 'Amiri', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+* { min-width: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { font-size: 16px; }
+:focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 3px; border-radius: 12px; }
+
+/* Geometric eight-point-star lattice, drawn once and tiled very faintly */
+.pattern {
+  background-color: rgb(var(--bg));
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, rgb(var(--emerald) / .35), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a35a' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Cpath d='M0 0 14 14M96 0 82 14M0 96 14 82M96 96 82 82'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed, scroll;
+}
+
+.dhikr-text {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  font-size: calc(1.32rem * var(--fs));
+  line-height: 2.15;
+  text-align: center;
+  text-wrap: pretty;
+  word-spacing: .04em;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #f4dfa0 0%, #d6b262 45%, #a97f30 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gold-border { border: 1px solid rgb(var(--gold) / .45); }
+
+.card {
+  background: linear-gradient(180deg, rgb(var(--card)), rgb(var(--surface)));
+  border: 1px solid rgb(var(--line) / .55);
+  border-radius: 22px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .04) inset, 0 10px 30px -18px rgb(0 0 0 / .45);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-weight: 600;
+  transition: transform .15s ease, background-color .2s ease, opacity .2s;
+  user-select: none;
+}
+.btn:active { transform: scale(.97); }
+.btn-gold { background: linear-gradient(180deg, #e6c879, #c39a45); color: #1c2a1f; box-shadow: 0 8px 20px -10px rgb(201 163 90 / .8); }
+.btn-ghost { background: rgb(var(--ink) / .06); border: 1px solid rgb(var(--line) / .6); }
+.btn-danger { background: rgb(176 58 46 / .14); color: rgb(214 102 88); border: 1px solid rgb(176 58 46 / .35); }
+.dark .btn-danger { color: rgb(240 140 125); }
+.icon-btn { width: 44px; height: 44px; border-radius: 999px; display: inline-grid; place-items: center; transition: background-color .2s, transform .15s; }
+.icon-btn:hover { background: rgb(var(--ink) / .07); }
+.icon-btn:active { transform: scale(.92); }
+
+.safe-top { padding-top: max(env(safe-area-inset-top), 0px); }
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 10px); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* page transitions */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: rise .38s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(.955); } 100% { transform: scale(1); } }
+@keyframes ripple { from { transform: scale(.6); opacity: .55; } to { transform: scale(1.18); opacity: 0; } }
+@keyframes bump { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-3px) scale(1.06); } 100% { transform: none; } }
+@keyframes floatUp { from { transform: translate(var(--x), 0) scale(.6); opacity: 0; } 15% { opacity: 1; } to { transform: translate(var(--x), -46vh) scale(1); opacity: 0; } }
+@keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.sway { transform-origin: 50% 0; animation: sway 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
